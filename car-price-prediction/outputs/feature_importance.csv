@@ -1,0 +1,16 @@
+feature,importance
+num__present_price,0.924300903027797
+num__car_age,0.06652152043229359
+cat__fuel_type_Diesel,0.004277589097973365
+cat__brand_corolla,0.0026882585811259007
+num__kms_driven,0.001788342140061877
+cat__fuel_type_Petrol,0.0002422866798189746
+cat__brand_i10,0.00017591435693799335
+cat__brand_sx4,5.185683991369435e-06
+cat__fuel_type_CNG,0.0
+num__owner,0.0
+cat__transmission_Manual,0.0
+cat__brand_800,0.0
+cat__brand_activa,0.0
+cat__brand_alto,0.0
+cat__brand_amaze,0.0
