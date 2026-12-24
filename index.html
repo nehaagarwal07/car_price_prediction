@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Price Predictor</title>
+<meta name="claude:search" content="A used car and bike price estimator for India. Enter showroom price, year, kilometres and other details to get an estimated resale value in lakhs from a decision tree model.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:#0e1117;color:#fafafa;font:16px/1.5 'Source Sans 3',sans-serif}
+main{max-width:912px;margin:auto;padding:72px 16px 32px}h1{font-size:clamp(2rem,6vw,2.75rem);margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-template-rows:none;gap:20px;margin:24px 0}
+label{display:block}
+input,select{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;font:inherit;color:inherit;background:#262730;border:1px solid #262730;border-radius:8px}
+input:focus,select:focus{border-color:#ff4b4b;outline:none}
+input[type=range]{accent-color:#ff4b4b;background:none;border:0;padding:0}input[type=range]:focus-visible{outline:2px solid #ff4b4b}
+output{float:right;color:#ff4b4b}
+button{font:inherit;background:#ff4b4b;color:#fff;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+#out:not(:empty){margin-top:20px;padding:16px;border-radius:8px;background:#173928;color:#7ee2a8;font-weight:600}
+footer{border-top:1px solid #333640;margin-top:60px;padding-top:28px;color:#a3a8b4;font-size:14px}
+</style></head><body><main>
+<h1>🚗 Car Price Prediction</h1>
+<p>Predict the resale value of a used car, trained on real used-car listing data (CarDekho dataset).</p>
+<form id="f"><div class="g">
+<label>Car Name (e.g. swift, city, fortuner)<input id="name" value="swift" required></label>
+<label>Fuel Type<select id="fuel_type"><option>Petrol<option>Diesel<option>CNG</select></label>
+<label>Manufacturing Year<output id="yv">2018</output><input id="year" type="range" min="2003" max="2025" value="2018"></label>
+<label>Seller Type<select id="seller_type"><option>Dealer<option>Individual</select></label>
+<label>Present (Showroom) Price — Lakhs<input id="present_price" type="number" value="6.70" min="0.1" step="0.01" required></label>
+<label>Transmission<select id="transmission"><option>Manual<option>Automatic</select></label>
+<label>Kilometers Driven<input id="kms_driven" type="number" value="31000" min="1" step="1" required></label>
+<label>Number of Previous Owners<select id="owner"><option>0<option>1<option>2<option>3</select></label>
+</div><button>Predict Price</button></form>
+<div id="out" aria-live="polite"></div>
+<footer>Built as part of a Data Science Internship project — Car Price Prediction.</footer>
+</main><script>
+const M={"f": ["present_price", "kms_driven", "owner", "car_age", "fuel_type_CNG", "fuel_type_Diesel", "fuel_type_Petrol", "seller_type_Dealer", "seller_type_Individual", "transmission_Automatic", "transmission_Manual", "brand_800", "brand_activa", "brand_alto", "brand_amaze", "brand_bajaj", "brand_baleno", "brand_brio", "brand_ciaz", "brand_city", "brand_corolla", "brand_creta", "brand_dzire", "brand_elantra", "brand_eon", "brand_ertiga", "brand_etios", "brand_fortuner", "brand_grand", "brand_hero", "brand_honda", "brand_i10", "brand_i20", "brand_ignis", "brand_innova", "brand_jazz", "brand_ktm", "brand_land", "brand_omni", "brand_ritz", "brand_royal", "brand_suzuki", "brand_swift", "brand_sx4", "brand_tvs", "brand_um", "brand_verna", "brand_wagon", "brand_xcent", "brand_yamaha"], "mean": [7.421405857740585, 34458.0669456067, 0.029288702928870293, 12.330543933054393], "sd": [8.817204245189531, 28164.41052233886, 0.16861457472476893, 2.8731093687367015], "L": [1, 2, 3, 4, 5, 6, -1, -1, 9, -1, -1, 12, 13, -1, -1, 16, -1, -1, 19, 20, 21, -1, -1, -1, 25, 26, -1, -1, 29, -1, -1, 32, 33, 34, 35, -1, -1, 38, -1, -1, 41, 42, -1, -1, 45, -1, -1, 48, 49, 50, -1, -1, 53, -1, -1, 56, 57, -1, -1, 60, -1, -1, 63, 64, 65, 66, 67, -1, -1, -1, 71, 72, -1, -1, 75, -1, -1, 78, 79, -1, 81, -1, -1, -1, -1], "R": [62, 31, 18, 11, 8, 7, -1, -1, 10, -1, -1, 15, 14, -1, -1, 17, -1, -1, 24, 23, 22, -1, -1, -1, 28, 27, -1, -1, 30, -1, -1, 47, 40, 37, 36, -1, -1, 39, -1, -1, 44, 43, -1, -1, 46, -1, -1, 55, 52, 51, -1, -1, 54, -1, -1, 59, 58, -1, -1, 61, -1, -1, 84, 77, 70, 69, 68, -1, -1, -1, 74, 73, -1, -1, 76, -1, -1, 83, 80, -1, 82, -1, -1, -1, -1], "F": [0, 0, 0, 0, 0, 1, -2, -2, 3, -2, -2, 1, 0, -2, -2, 3, -2, -2, 3, 31, 0, -2, -2, -2, 0, 1, -2, -2, 1, -2, -2, 3, 0, 0, 1, -2, -2, 3, -2, -2, 5, 3, -2, -2, 20, -2, -2, 0, 6, 43, -2, -2, 1, -2, -2, 3, 3, -2, -2, 0, -2, -2, 0, 3, 0, 3, 0, -2, -2, -2, 3, 5, -2, -2, 1, -2, -2, 3, 3, -2, 1, -2, -2, -2, -2], "T": [1.2706515789031982, -0.20147041976451874, -0.4929460287094116, -0.6902875006198883, -0.7517015337944031, -0.6021097898483276, -2.0, -2.0, -0.6371299177408218, -2.0, -2.0, -1.0548087358474731, -0.6500253081321716, -2.0, -2.0, 2.6693923473358154, -2.0, -2.0, 0.4070350006222725, 0.5, -0.34040334820747375, -2.0, -2.0, -2.0, -0.32962895929813385, -0.7102426886558533, -2.0, -2.0, 0.6916328966617584, -2.0, -2.0, 0.4070350006222725, 0.42798079550266266, 0.00834665261209011, -0.07935784570872784, -2.0, -2.0, -0.9851848781108856, -2.0, -2.0, 0.5, -0.28907494619488716, -2.0, -2.0, 0.5, -2.0, -2.0, 0.06505396962165833, 0.5, 0.5, -2.0, -2.0, 0.43565382063388824, -2.0, -2.0, 1.1031449437141418, 0.7550899684429169, -2.0, -2.0, 1.0625356435775757, -2.0, -2.0, 6.448596954345703, 0.05898002162575722, 1.6568284034729004, -0.9851848781108856, 1.3364320397377014, -2.0, -2.0, -2.0, -0.28907494619488716, 0.5, -2.0, -2.0, 0.88913394510746, -2.0, -2.0, 0.9291174709796906, 0.4070350006222725, -2.0, 2.215399980545044, -2.0, -2.0, -2.0, -2.0], "V": [4.583682008368204, 3.6065178571428573, 1.1116346153846157, 0.6434146341463415, 0.46467741935483864, 0.3374193548387097, 0.45230769230769236, 0.2544444444444445, 0.5919354838709678, 0.7458333333333332, 0.4947368421052631, 1.1975, 1.58, 1.4, 1.7, 1.07, 1.1214285714285714, 0.35, 2.856818181818182, 3.0307692307692307, 2.9499999999999997, 2.775, 3.125, 4.0, 2.605555555555556, 2.3375, 2.85, 2.1666666666666665, 2.82, 2.9375, 2.35, 5.76875, 6.5122222222222215, 5.715416666666666, 4.666176470588235, 5.146874999999999, 4.23888888888889, 6.654210526315789, 7.958333333333333, 6.4096875, 9.699444444444444, 8.984166666666669, 9.534444444444444, 7.333333333333333, 11.13, 10.41, 14.73, 3.5383333333333336, 2.6166666666666667, 3.1, 3.15, 2.95, 2.375, 2.733333333333333, 2.16, 4.152777777777779, 4.805555555555555, 5.180000000000001, 4.3375, 3.5, 3.2785714285714285, 4.275, 19.176, 18.045714285714286, 19.799, 16.416666666666668, 17.5, 17.0, 18.0, 14.25, 21.24857142857143, 22.0, 19.75, 22.5625, 19.369999999999997, 19.99, 18.75, 13.6625, 15.133333333333333, 16.0, 14.7, 14.5, 14.9, 9.25, 35.0], "models": ["800", "activa", "alto", "amaze", "bajaj", "baleno", "brio", "ciaz", "city", "corolla", "creta", "dzire", "elantra", "eon", "ertiga", "etios", "fortuner", "grand", "hero", "honda", "i10", "i20", "ignis", "innova", "jazz", "ktm", "land", "omni", "ritz", "royal", "suzuki", "swift", "sx4", "tvs", "um", "verna", "wagon", "xcent", "yamaha"]},$=id=>document.getElementById(id);
+function predict(x){
+const z=M.f.map(n=>{const k=['present_price','kms_driven','owner','car_age'].indexOf(n);if(k>=0)return Math.fround((x[n]-M.mean[k])/M.sd[k]);
+const c=['fuel_type','seller_type','transmission','brand'].find(c=>n.startsWith(c+'_'));return n===c+'_'+x[c]?1:0});
+let i=0;while(M.L[i]>=0)i=z[M.F[i]]<=M.T[i]?M.L[i]:M.R[i];return M.V[i]}
+$('f').oninput=()=>{$('yv').textContent=$('year').value;$('out').textContent=''};
+$('f').onsubmit=e=>{e.preventDefault();
+const brand=$('name').value.trim().split(/\s+/)[0].toLowerCase();
+const x={brand,fuel_type:$('fuel_type').value,seller_type:$('seller_type').value,transmission:$('transmission').value,owner:+$('owner').value,present_price:+$('present_price').value,kms_driven:+$('kms_driven').value,car_age:2026-$('year').value};
+$('out').textContent='Estimated resale price: ₹ '+predict(x).toFixed(2)+' Lakhs'+(M.models.includes(brand)?'':' (this car name is not in the training data)')};
+</script></body></html>
